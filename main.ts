@@ -36,12 +36,12 @@ function main() {
   const starts = [];
   const ends = [];
   let lineStart = 0;
-  for (let i = 0; i < data.length; i++) {
-    if (data[i] === LF) {
-      starts.push(lineStart);
-      ends.push(i);
-      lineStart = i + 1;
-    }
+  let nl = data.indexOf(LF);
+  while (nl !== -1) {
+    starts.push(lineStart);
+    ends.push(nl);
+    lineStart = nl + 1;
+    nl = data.indexOf(LF, lineStart);
   }
   if (lineStart < data.length) {
     starts.push(lineStart);
